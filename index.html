@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2d1b2e">
+<title>Coupon d'Amore ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:   #1a1018;
+  --cream: #f5efe6;
+  --rose:  #c8637a;
+  --gold:  #d4a853;
+  --deep:  #2d1b2e;
+  --muted: #8a7080;
+  --c1: #c8637a;
+  --c2: #d4a853;
+  --c3: #7a9eba;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(200,99,122,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 90%,  rgba(212,168,83,.08) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 80% at 50% 50%,  rgba(45,27,46,.6)   0%, transparent 100%);
+}
+
+#stars-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5; }
+
+.scene {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+/* ── HEADER ── */
+header { text-align: center; margin-bottom: 3rem; animation: fadeDown .9s ease both; }
+
+.eyebrow {
+  font-weight: 200; letter-spacing: .45em; font-size: .6rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: .9rem;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ''; display: inline-block; width: 26px; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,168,83,.5));
+}
+.eyebrow::after { transform: scaleX(-1); }
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  font-weight: 300; line-height: .95; color: var(--cream); letter-spacing: -.01em;
+}
+h1 em { font-style: italic; color: var(--rose); }
+.subtitle { margin-top: 1rem; font-size: .72rem; letter-spacing: .22em; color: var(--muted); }
+
+/* ── INPUT CARD ── */
+.input-card {
+  background: rgba(255,255,255,.045); border: 1px solid rgba(212,168,83,.22);
+  border-radius: 1.5rem; padding: 2.2rem 1.8rem; width: 100%; max-width: 460px;
+  display: flex; flex-direction: column; gap: 1.1rem;
+  animation: fadeUp .9s .2s ease both; backdrop-filter: blur(12px);
+  box-shadow: 0 8px 40px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.input-label { font-size: .65rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; display: block; }
+.input-row   { display: flex; gap: .7rem; }
+.input-note  { font-size: .7rem; color: var(--muted); text-align: center; letter-spacing: .05em; line-height: 1.55; }
+
+@media (max-width: 400px) {
+  .input-row { flex-direction: column; }
+  .input-row .btn-primary { width: 100%; }
+}
+
+input[type=text] {
+  flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(212,168,83,.28);
+  border-radius: .75rem; padding: .9rem 1.1rem;
+  color: var(--cream); font-family: 'Jost', sans-serif; font-size: 1rem; outline: none;
+  min-height: 48px; -webkit-appearance: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+input[type=text]::placeholder { color: var(--muted); }
+input[type=text]:focus { border-color: var(--gold); background: rgba(255,255,255,.1); box-shadow: 0 0 0 3px rgba(212,168,83,.18); }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose), #a0374d); color: #fff;
+  border: none; border-radius: .75rem; padding: .9rem 1.6rem;
+  font-family: 'Jost', sans-serif; font-size: .78rem; font-weight: 400;
+  letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+  transition: transform .18s, box-shadow .18s, opacity .18s; white-space: nowrap;
+  min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,99,122,.38); }
+.btn-primary:active { transform: translateY(0) scale(.97); }
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,.14);
+  border-radius: .75rem; padding: .65rem 1.4rem;
+  font-family: 'Jost', sans-serif; font-size: .72rem; letter-spacing: .17em;
+  text-transform: uppercase; cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+  min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.btn-ghost:hover  { border-color: rgba(200,99,122,.55); color: var(--rose); background: rgba(200,99,122,.06); }
+.btn-ghost:active { transform: scale(.97); }
+
+/* ── DRAW SECTION ── */
+#draw-section {
+  display: none; flex-direction: column; align-items: center;
+  gap: 1.8rem; width: 100%; max-width: 920px;
+  animation: fadeUp .6s ease both;
+}
+.draw-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.15rem, 4vw, 1.5rem);
+  font-style: italic; color: var(--gold); text-align: center;
+  line-height: 1.3; padding: 0 .5rem;
+}
+
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; width: 100%;
+}
+@media (max-width: 700px) { .cards-grid { grid-template-columns: 1fr; gap: .85rem; } }
+
+.coupon-card:nth-child(1) { --accent: var(--c1); }
+.coupon-card:nth-child(2) { --accent: var(--c2); }
+.coupon-card:nth-child(3) { --accent: var(--c3); }
+
+.coupon-card {
+  background: linear-gradient(150deg, rgba(255,255,255,.075), rgba(255,255,255,.022));
+  border: 1px solid rgba(212,168,83,.18); border-top: 2.5px solid var(--accent);
+  border-radius: 1.2rem; cursor: pointer; position: relative; overflow: hidden;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .25s;
+  animation: cardPop .55s ease both; backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 1.8rem 1.4rem 1.4rem; gap: .5rem;
+}
+.coupon-card:nth-child(1) { animation-delay: .05s; }
+.coupon-card:nth-child(2) { animation-delay: .15s; }
+.coupon-card:nth-child(3) { animation-delay: .25s; }
+
+.coupon-card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 70% 20%, rgba(255,255,255,.05), transparent 55%),
+              linear-gradient(135deg, rgba(255,255,255,.04) 0%, transparent 60%);
+  transition: opacity .3s;
+}
+.coupon-card:hover { transform: translateY(-6px) scale(1.02); border-color: var(--accent); box-shadow: 0 20px 56px rgba(0,0,0,.45), 0 0 0 1px rgba(212,168,83,.18), 0 0 24px rgba(200,99,122,.1); }
+
+/* mobile: horizontal layout */
+@media (max-width: 700px) {
+  .coupon-card {
+    flex-direction: row; text-align: left;
+    padding: 1.15rem 1.2rem; gap: 1rem;
+    border-top: 1px solid rgba(212,168,83,.18);
+    border-left: 3px solid var(--accent);
+    border-radius: 1rem; align-items: flex-start;
+  }
+  .coupon-card:hover { transform: translateX(3px); box-shadow: 4px 4px 24px rgba(0,0,0,.3); }
+  .select-hint { text-align: left; }
+}
+
+.card-emoji-wrap { flex-shrink: 0; line-height: 1; }
+.card-emoji { font-size: 2.2rem; display: block; }
+@media (max-width: 700px) { .card-emoji { font-size: 1.9rem; margin-top: .1rem; } }
+
+.card-body { display: flex; flex-direction: column; gap: .32rem; }
+.card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--cream); line-height: 1.2; }
+.card-desc  { font-size: .73rem; color: var(--muted); line-height: 1.55; }
+.select-hint { margin-top: auto; padding-top: .75rem; font-size: .57rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(212,168,83,.42); }
+@media (max-width: 700px) { .select-hint { padding-top: .5rem; } }
+
+.draw-actions { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+
+/* ── COUPON FINALE ── */
+#coupon-section {
+  display: none; flex-direction: column; align-items: center;
+  gap: 1.4rem; width: 100%; max-width: 560px; animation: fadeUp .6s ease both;
+}
+.coupon-ready-label { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; color: var(--gold); text-align: center; }
+
+.final-coupon {
+  width: 100%; background: var(--cream); border-radius: 1.1rem; overflow: hidden;
+  box-shadow: 0 28px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(212,168,83,.28); position: relative;
+}
+.final-coupon::after {
+  content: ''; position: absolute; inset: 9px;
+  border: 1px solid rgba(212,168,83,.32); border-radius: .6rem;
+  pointer-events: none; z-index: 1;
+}
+
+/* corner ornaments */
+.corner {
+  position: absolute; z-index: 2; font-size: .85rem; line-height: 1;
+  color: rgba(212,168,83,.35); pointer-events: none; user-select: none;
+}
+.corner-tl { top: 14px;    left: 14px; }
+.corner-tr { top: 14px;    right: 14px;  transform: scaleX(-1); }
+.corner-bl { bottom: 14px; left: 14px;   transform: scaleY(-1); }
+.corner-br { bottom: 14px; right: 14px;  transform: scale(-1); }
+
+.coupon-header {
+  background: linear-gradient(135deg, var(--deep) 0%, #4a1e3a 100%);
+  padding: 1.8rem 2.2rem 1.4rem; text-align: center; position: relative;
+}
+/* dot pattern */
+.coupon-header::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(212,168,83,.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+/* zigzag */
+.coupon-header::after {
+  content: ''; position: absolute; bottom: -12px; left: 0; right: 0; height: 24px;
+  background: var(--deep); z-index: 2;
+  clip-path: polygon(0 0,2% 100%,4% 0,6% 100%,8% 0,10% 100%,12% 0,14% 100%,16% 0,18% 100%,20% 0,22% 100%,24% 0,26% 100%,28% 0,30% 100%,32% 0,34% 100%,36% 0,38% 100%,40% 0,42% 100%,44% 0,46% 100%,48% 0,50% 100%,52% 0,54% 100%,56% 0,58% 100%,60% 0,62% 100%,64% 0,66% 100%,68% 0,70% 100%,72% 0,74% 100%,76% 0,78% 100%,80% 0,82% 100%,84% 0,86% 100%,88% 0,90% 100%,92% 0,94% 100%,96% 0,98% 100%,100% 0);
+}
+
+.coupon-badge {
+  display: inline-block; background: rgba(212,168,83,.13); border: 1px solid rgba(212,168,83,.32);
+  border-radius: 2rem; padding: .2rem .9rem;
+  font-size: .52rem; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .85rem; position: relative;
+}
+.coupon-header h2 {
+  font-family: 'Cormorant Garamond', serif; font-size: .88rem; font-weight: 300;
+  font-style: italic; color: rgba(245,239,230,.48); letter-spacing: .09em;
+  margin-bottom: .3rem; position: relative;
+}
+.coupon-recipient-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-weight: 600; color: var(--cream); line-height: 1; position: relative;
+}
+
+.coupon-body { padding: 2.2rem 1.8rem 1.5rem; text-align: center; position: relative; }
+/* watermark */
+.coupon-body::before {
+  content: '♡  ♡  ♡'; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-size: 4rem; letter-spacing: 1.5rem; color: rgba(200,99,122,.04);
+  pointer-events: none; white-space: nowrap; user-select: none;
+}
+
+.coupon-emoji-big   { font-size: 3.4rem; display: block; margin-bottom: .8rem; position: relative; }
+.coupon-main-title  { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem,5vw,2rem); font-weight: 600; color: var(--ink); line-height: 1.15; margin-bottom: .65rem; position: relative; }
+.coupon-main-desc   { font-size: .82rem; color: #5a4a52; line-height: 1.68; max-width: 340px; margin: 0 auto 1.4rem; position: relative; }
+.dashed-line        { border: none; border-top: 1.5px dashed rgba(200,99,122,.2); margin: 0 1rem 1.4rem; }
+
+.coupon-footer { display: flex; justify-content: space-between; align-items: center; padding: 0 1.8rem 1.6rem; gap: 1rem; }
+@media (max-width: 360px) { .coupon-footer { padding: 0 1.1rem 1.2rem; gap: .6rem; } }
+
+.coupon-from { font-size: .68rem; color: #8a7080; letter-spacing: .05em; }
+.coupon-from strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: .95rem; font-style: italic; font-weight: 400; color: var(--ink); }
+
+.coupon-seal {
+  width: 62px; height: 62px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--rose), #8a2a3e); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: .42rem; letter-spacing: .13em; text-transform: uppercase;
+  color: rgba(255,255,255,.9); text-align: center;
+  box-shadow: 0 4px 18px rgba(200,99,122,.45), 0 0 0 3px rgba(200,99,122,.15);
+  animation: sealPulse 3s ease-in-out infinite;
+}
+.coupon-seal span { font-size: 1.05rem; margin-bottom: .1rem; }
+
+.no-expiry { font-size: .58rem; color: #b0a0a8; letter-spacing: .1em; text-align: center; padding: 0 1.8rem .7rem; font-style: italic; }
+
+.actions-row { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+@media (max-width: 380px) { .actions-row { flex-direction: column; align-items: stretch; } .actions-row .btn-ghost { text-align: center; } }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown  { from { opacity:0;transform:translateY(-22px) } to { opacity:1;transform:translateY(0) } }
+@keyframes fadeUp    { from { opacity:0;transform:translateY(26px)  } to { opacity:1;transform:translateY(0) } }
+@keyframes cardPop   { from { opacity:0;transform:scale(.88) translateY(16px) } to { opacity:1;transform:scale(1) translateY(0) } }
+@keyframes spin      { to   { transform:rotate(360deg) } }
+@keyframes sealPulse { 0%,100% { box-shadow:0 4px 18px rgba(200,99,122,.45),0 0 0 3px rgba(200,99,122,.15) } 50% { box-shadow:0 4px 26px rgba(200,99,122,.7),0 0 0 5px rgba(200,99,122,.28) } }
+
+.spinner { display:inline-block;width:17px;height:17px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:.45rem;vertical-align:middle; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: max(2rem, env(safe-area-inset-bottom, 2rem)); left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(45,27,46,.95); border: 1px solid rgba(212,168,83,.3);
+  border-radius: .75rem; padding: .8rem 1.4rem;
+  font-size: .76rem; letter-spacing: .08em; color: var(--cream);
+  white-space: nowrap; backdrop-filter: blur(12px);
+  transition: transform .32s cubic-bezier(.34,1.56,.64,1), opacity .32s;
+  opacity: 0; pointer-events: none; z-index: 100;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: rgba(212,168,83,.2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+
+<div class="scene">
+
+  <header>
+    <p class="eyebrow">Un regalo fatto col cuore</p>
+    <h1>Coupon<br><em>d'Amore</em></h1>
+    <p class="subtitle">sorteggia &nbsp;·&nbsp; scegli &nbsp;·&nbsp; riscuoti</p>
+  </header>
+
+  <div class="input-card" id="input-section">
+    <div>
+      <label class="input-label" for="recipient">Per chi è questo coupon?</label>
+      <div class="input-row">
+        <input type="text" id="recipient" placeholder="Il nome della persona amata…"
+               autocomplete="off" autocorrect="off" spellcheck="false">
+        <button class="btn-primary" id="draw-btn" onclick="drawCoupons()">Sorteggia ♡</button>
+      </div>
+    </div>
+    <p class="input-note">Verranno estratti 3 coupon a sorpresa — tu scegli quale regalare.</p>
+  </div>
+
+  <div id="draw-section">
+    <p class="draw-title" id="draw-title">Scegli il coupon da regalare</p>
+    <div class="cards-grid" id="cards-grid"></div>
+    <div class="draw-actions">
+      <button class="btn-ghost" onclick="redraw()">↺ Nuova estrazione</button>
+      <button class="btn-ghost" onclick="resetAll()">↩ Cambia nome</button>
+    </div>
+  </div>
+
+  <div id="coupon-section">
+    <p class="coupon-ready-label">Il tuo coupon è pronto — fai uno screenshot! 📸</p>
+
+    <div class="final-coupon" id="final-coupon">
+      <span class="corner corner-tl">❧</span>
+      <span class="corner corner-tr">❧</span>
+      <span class="corner corner-bl">❧</span>
+      <span class="corner corner-br">❧</span>
+
+      <div class="coupon-header">
+        <div class="coupon-badge">Coupon Ufficiale d'Amore</div>
+        <h2>Questo buono è dedicato a</h2>
+        <div class="coupon-recipient-name" id="fc-name"></div>
+      </div>
+
+      <div class="coupon-body">
+        <span class="coupon-emoji-big" id="fc-emoji"></span>
+        <h3 class="coupon-main-title"  id="fc-title"></h3>
+        <p  class="coupon-main-desc"   id="fc-desc"></p>
+        <hr class="dashed-line">
+      </div>
+
+      <div class="coupon-footer">
+        <div class="coupon-from">Con tutto il cuore,<strong>Chi ti ama ♡</strong></div>
+        <div class="coupon-seal"><span>♡</span>valido<br>per<br>sempre</div>
+      </div>
+      <p class="no-expiry">* Questo coupon non scade mai e vale un desiderio garantito al 100%</p>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-ghost" onclick="goBackToDraw()">↩ Scegli un altro</button>
+      <button class="btn-ghost" onclick="resetAll()">✦ Nuovo sorteggio</button>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const COUPONS = [
+  { emoji:'🗓️', title:'Amore Programmato',     desc:'Scegli luogo, data e ora del prossimo momento di intimità. L\'altro si presenta puntuale e preparato — nessuna scusa accettata.' },
+  { emoji:'💋', title:'Servizietto a Sorpresa', desc:'Durante una situazione che lo permetta, ricevi un servizietto con mani o bocca. Quando, dove e come lo decide chi ha il coupon.' },
+  { emoji:'💆', title:'Centro Massaggi',        desc:'Massaggio "completo" di almeno 30 minuti. Olio profumato, musica soffusa e zero interruzioni. Il tipo di massaggio lo decidi tu.' },
+  { emoji:'🛁', title:'Pulizie di Primavera',   desc:'Bagno o doccia con candele, musica, sapone, asciugatura accurata e ogni extra a richiesta di chi riceve. Benessere totale.' },
+  { emoji:'🍽️', title:'Mangiamo Fuori',         desc:'Scegli un ristorante dove non siete mai stati. L\'altro prenota, organizza i figli e tutto il resto. Tu pensi solo a vestirti.' },
+  { emoji:'🔗', title:'Bondage',                desc:'Ricevi una sessione di bondage: legato, bendato e usato a piacimento. Il controllo appartiene completamente a chi ha il coupon.' },
+  { emoji:'🎬', title:'Cinema',                 desc:'Scegli un film — cinema o casalingo — senza che l\'altro possa lamentarsi o opporsi su nulla. Popcorn e silenzio garantiti.' },
+  { emoji:'🚗', title:'Wash My Car',            desc:'Ricevi un lavaggio completo della macchina. Chi deve si occupa di tutto: prenota, porta e riporta l\'auto pulita e in ordine.' },
+  { emoji:'🎁', title:'Un Presente Per Te',     desc:'Regalo a sorpresa con budget massimo 20 euro, scelto e consegnato con un biglietto scritto a mano. Piccolo ma fatto col cuore.' },
+  { emoji:'👑', title:'Signorsì Signore',        desc:'Chi ha il coupon comanda, l\'altro esegue senza discutere né protestare per 30 minuti interi. Qualsiasi ordine ragionevole vale.' },
+  { emoji:'🦶', title:'Piedi di Fata',          desc:'Pediluvio completo: lavaggio, asciugatura, massaggio accurato con crema e ogni attenzione che vorresti. Tutto da capo a piede.' },
+  { emoji:'🗺️', title:'Toccata e Fuga',         desc:'Gita fuori porta: si decide insieme una meta raggiungibile in giornata e si parte. Organizzazione, pranzo e rientro: ci pensa l\'altro.' },
+  { emoji:'🍷', title:'Vino per Due',           desc:'Degustazione di vino per due con taglieri preparati da me. Bottiglie diverse, atmosfera curata, nessuna fretta — solo noi.' },
+  { emoji:'🎭', title:'Teatro',                 desc:'Serata a teatro o a un concerto a tua scelta. Biglietti prenotati e organizzazione gestita interamente da me.' },
+  { emoji:'🌊', title:'Persi nelle Onde',       desc:'Giornata al mare fuori stagione: riva deserta, passeggiata sulla battigia e ristorante di pesce. Zero folla garantita.' },
+  { emoji:'🎒', title:'Zaino in Spalla',        desc:'Escursione nella natura con zaino, pranzo al sacco e percorso organizzati da me. Tu presentati con le scarpe giuste.' },
+  { emoji:'🖼️', title:'Stendhal',               desc:'Visita a una mostra d\'arte o museo scelto da te. Mi occupo io di biglietti, orari e tutto quello che serve.' },
+  { emoji:'🏡', title:'Esploriamo',             desc:'Visita a un villaggio o borgo che non abbiamo ancora esplorato. Meta, percorso e pranzo organizzati da me.' },
+];
+
+let currentName = '';
+let drawnCoupons = [];
+
+/* STELLE */
+(function stars() {
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts;
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    pts = Array.from({length:120}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*1.3+.15, a: Math.random(),
+      da: (Math.random()-.5)*.0038
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p => {
+      p.a = Math.max(.06, Math.min(1, p.a+p.da));
+      if (p.a<=.06||p.a>=1) p.da*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(212,168,83,${p.a*.6})`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize(); draw();
+  window.addEventListener('resize', resize);
+})();
+
+/* LOGICA */
+function drawCoupons() {
+  const input = document.getElementById('recipient');
+  currentName = input.value.trim();
+  if (!currentName) { input.focus(); toast('✦ Inserisci prima il nome!'); return; }
+  const btn = document.getElementById('draw-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Sorteggio…';
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerHTML = 'Sorteggia ♡';
+    drawnCoupons = shuffle([...COUPONS]).slice(0,3);
+    showDraw();
+  }, 850);
+}
+
+function redraw() {
+  const grid = document.getElementById('cards-grid');
+  [...grid.children].forEach((c,i) => {
+    c.style.transition = `opacity .2s ${i*.05}s, transform .2s ${i*.05}s`;
+    c.style.opacity = '0'; c.style.transform = 'scale(.92)';
+  });
+  setTimeout(() => {
+    drawnCoupons = shuffle([...COUPONS]).slice(0,3);
+    renderCards();
+  }, 320);
+}
+
+function showDraw() {
+  document.getElementById('input-section').style.display  = 'none';
+  document.getElementById('coupon-section').style.display = 'none';
+  document.getElementById('draw-section').style.display   = 'flex';
+  document.getElementById('draw-title').textContent =
+    'Per ' + currentName + ' — scegli il coupon da regalare';
+  renderCards();
+}
+
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  drawnCoupons.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'coupon-card';
+    el.style.animationDelay = `${i*.1}s`;
+    el.innerHTML =
+      '<div class="card-emoji-wrap"><span class="card-emoji">'+c.emoji+'</span></div>' +
+      '<div class="card-body">' +
+        '<p class="card-title">'+c.title+'</p>' +
+        '<p class="card-desc">'+c.desc+'</p>' +
+        '<p class="select-hint">Seleziona questo coupon →</p>' +
+      '</div>';
+    el.onclick = () => selectCoupon(c);
+    grid.appendChild(el);
+  });
+}
+
+function selectCoupon(c) {
+  document.getElementById('draw-section').style.display = 'none';
+  document.getElementById('fc-name').textContent  = currentName;
+  document.getElementById('fc-emoji').textContent = c.emoji;
+  document.getElementById('fc-title').textContent = c.title;
+  document.getElementById('fc-desc').textContent  = c.desc;
+  const sec = document.getElementById('coupon-section');
+  sec.style.display = 'flex';
+  sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function goBackToDraw() {
+  document.getElementById('coupon-section').style.display = 'none';
+  document.getElementById('draw-section').style.display   = 'flex';
+}
+
+function resetAll() {
+  document.getElementById('coupon-section').style.display = 'none';
+  document.getElementById('draw-section').style.display   = 'none';
+  document.getElementById('input-section').style.display  = 'flex';
+  document.getElementById('recipient').value = '';
+  currentName = ''; drawnCoupons = [];
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function shuffle(a) {
+  for (let i=a.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+document.getElementById('recipient').addEventListener('keydown', e => {
+  if (e.key==='Enter') drawCoupons();
+});
+</script>
+</body>
+</html>
